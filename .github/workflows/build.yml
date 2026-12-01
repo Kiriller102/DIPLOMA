@@ -30,8 +30,7 @@ jobs:
         with:
           go-version: '1.25.x'
       - run: test -z "$(gofmt -l services/Database_Service)"
-      - run: go test -race ./...
-      - run: go vet ./...
+      - run: make check-go
 
   web:
     runs-on: ubuntu-latest
