@@ -1,4 +1,4 @@
-.PHONY: up down logs test vet integration crypto-test proto e2e
+.PHONY: up down logs test vet integration check-go crypto-test proto e2e
 
 E2E_NETWORK ?= diploma_default
 
@@ -12,6 +12,7 @@ logs:
 	docker compose logs -f api web
 
 test:
+	@test -n "$$TEST_DATABASE_URL" || echo "TEST_DATABASE_URL is unset or empty; PostgreSQL tests will be skipped"
 	go test ./...
 
 vet:
@@ -20,6 +21,9 @@ vet:
 integration:
 	@test -n "$$TEST_DATABASE_URL" || { echo "Set TEST_DATABASE_URL; see README.md"; exit 1; }
 	go test -race ./...
+
+check-go: integration
+	$(MAKE) vet
 
 crypto-test:
 	mkdir -p build/crypto
